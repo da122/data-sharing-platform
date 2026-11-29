@@ -1,4 +1,4 @@
-
+from app.api.npi import router as npi_router
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
@@ -8,6 +8,8 @@ app = FastAPI(
     title="Data Sharing Platform",
     version="1.0"
 )
+
+app.include_router(npi_router)
 
 @app.get("/")
 def home():
