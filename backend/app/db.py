@@ -42,7 +42,7 @@ def get_db():
 
 
 def init_db():
-    # Import models so SQLAlchemy knows which tables to create.
     from app.models.mapping import MappingSuggestion, MappingReview
+    from app.models.user import User
 
     Base.metadata.create_all(bind=engine)
