@@ -1,6 +1,7 @@
 from app.api.npi import router as npi_router
 from app.api.ontology import router as ontology_router
 from app.api.mappings import router as mappings_router
+from app.db import init_db
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
@@ -14,6 +15,10 @@ app = FastAPI(
 app.include_router(npi_router)
 app.include_router(ontology_router)
 app.include_router(mappings_router)
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
 
 @app.get("/")
 def home():
